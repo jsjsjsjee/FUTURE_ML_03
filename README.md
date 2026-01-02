@@ -59,7 +59,6 @@ Creating FAQ responses
 
 Improving fallback accuracy
 
-🏗️ Project Architecture
 customer-support-chatbot/
 │
 ├── __pycache__/              # Python cache files (auto-generated)
