@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support AI Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .disclaimer {
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        
+        .chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            background: #f8fafc;
+            padding: 15px 30px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f9fafb;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .welcome-message h3 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            background: #4f46e5;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .assistant-message {
+            background: white;
+            color: #333;
+            border: 1px solid #e2e8f0;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .message-content {
+            line-height: 1.5;
+        }
+        
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        textarea {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            resize: none;
+            font-size: 14px;
+            min-height: 50px;
+            max-height: 150px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+        
+        .send-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        
+        .send-btn:hover {
+            background: #7c3aed;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .clear-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #64748b;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .clear-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .typing {
+            color: #4f46e5;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💬 Customer Support AI Assistant</h1>
+            <p> Powered by Secure Knowledge Base & AI Technology
+                </p>
+            <div class="disclaimer">
+                ⚠️ This assistant offers general support guidance and information.
+                For personalized assistance, please reach out to our support team.
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-header">
+                <span>Chat with Assistant</span>
+                <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+            </div>
+            
+            <div class="chat-window" id="chatWindow">
+                <div class="welcome-message">
+                    <h3>Welcome to Customer Support AI Assistant</h3>
+                    <p>Ask any question related to our products or services.</p>
+                    <p style="margin-top: 20px; color: #666; font-size: 14px;">
+                        Try asking about order status, account help, payments, refunds, or technical issues.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Type your question here... (Press Enter to send, Shift+Enter for new line)"
+                        onkeydown="handleKeyPress(event)"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+                <div class="controls">
+                    <div class="typing" id="typingIndicator">Assistant is typing...</div>
+                    <div style="font-size: 12px; color: #666;">Based on my knowledge</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chatHistory = [];
+        
+        function handleKeyPress(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+        
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage('user', message);
+            input.value = '';
+            
+            // Show typing indicator
+            document.getElementById('typingIndicator').style.display = 'block';
+            
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: chatHistory
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Hide typing indicator
+                document.getElementById('typingIndicator').style.display = 'none';
+                
+                if (response.ok) {
+                    // Add assistant response
+                    addMessage('assistant', data.response);
+                    // Update history
+                    chatHistory = data.history;
+                } else {
+                    addMessage('assistant', 'Error: ' + (data.error || 'Unknown error'));
+                }
+                
+            } catch (error) {
+                document.getElementById('typingIndicator').style.display = 'none';
+                addMessage('assistant', 'Network error. Please check your connection.');
+            }
+            
+            // Scroll to bottom
+            document.getElementById('chatWindow').scrollTop = 
+                document.getElementById('chatWindow').scrollHeight;
+        }
+        
+        function addMessage(role, content) {
+            const chatWindow = document.getElementById('chatWindow');
+            
+            // Remove welcome message if it exists
+            const welcomeMsg = chatWindow.querySelector('.welcome-message');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}-message`;
+            
+            const roleName = role === 'user' ? 'You' : 'Assistant';
+            
+            messageDiv.innerHTML = `
+                <div class="message-header">${role === 'user' ? '👤' : '🤖'} ${roleName}</div>
+                <div class="message-content">${formatMessage(content)}</div>
+            `;
+            
+            chatWindow.appendChild(messageDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+        
+        function formatMessage(text) {
+            return text
+                .replace(/\n/g, '<br>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>');
+        }
+        
+        async function clearChat() {
+            if (confirm('Clear chat history?')) {
+                try {
+                    await fetch('/clear', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'}
+                    });
+                    
+                    chatHistory = [];
+                    const chatWindow = document.getElementById('chatWindow');
+                    chatWindow.innerHTML = `
+                        <div class="welcome-message">
+                            <h3>Welcome to Customer Support AI Assistant</h3>
+                            <p>I’m here to help you with your questions and concerns. </p>
+                            <p style="margin-top: 20px; color: #666; font-size: 14px;">
+                                You can ask about orders, services, account issues, refunds, or general support.
+                            </p>
+                        </div>
+                    `;
+                } catch (error) {
+                    alert('Error clearing chat');
+                }
+            }
+        }
+        
+        // Auto-resize textarea
+        document.getElementById('userInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+    </script>
+</body>
+</html>

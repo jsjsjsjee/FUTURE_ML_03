@@ -1,5 +1,3 @@
-# FUTURE_ML_03
-
 🤖 AI-Powered Customer Support Chatbot
 
 An intelligent, real-time AI-based customer support chatbot designed to handle FAQs, guided support flows, and smart fallback responses using NLP and conversational AI.
@@ -59,6 +57,7 @@ Creating FAQ responses
 
 Improving fallback accuracy
 
+🏗️ Project Architecture
 customer-support-chatbot/
 │
 ├── __pycache__/              # Python cache files (auto-generated)
